@@ -1,0 +1,771 @@
+openapi: 3.0.3
+info:
+  title: Cursor Nails API
+  description: |
+    API for Cursor Nails salon management system.
+    This API provides endpoints for services, team members, contact information, reservations, and more.
+  version: 1.0.0
+  contact:
+    name: Cursor Nails Development Team
+    email: dev@cursornails.com
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: https://api.cursornails.com
+    description: Production server
+  - url: https://staging-api.cursornails.com
+    description: Staging server
+  - url: http://localhost:3001
+    description: Local development server
+
+paths:
+  # Services endpoints
+  /services:
+    get:
+      summary: Get all services
+      description: Retrieve a list of all available nail services
+      operationId: getAllServices
+      tags:
+        - Services
+      parameters:
+        - name: category
+          in: query
+          description: Filter services by category
+          required: false
+          schema:
+            type: string
+            enum: [manicure, pedicure, extensions, art]
+        - name: isActive
+          in: query
+          description: Filter by active status
+          required: false
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: List of services retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Service'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /services/{id}:
+    get:
+      summary: Get service by ID
+      description: Retrieve a specific service by its ID
+      operationId: getServiceById
+      tags:
+        - Services
+      parameters:
+        - name: id
+          in: path
+          description: Service ID
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: Service retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Service'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /services/addons:
+    get:
+      summary: Get all add-ons
+      description: Retrieve a list of all available service add-ons
+      operationId: getAllAddOns
+      tags:
+        - Services
+      parameters:
+        - name: isActive
+          in: query
+          description: Filter by active status
+          required: false
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: List of add-ons retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AddOn'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # Team endpoints
+  /team:
+    get:
+      summary: Get all team members
+      description: Retrieve a list of all team members
+      operationId: getAllTeamMembers
+      tags:
+        - Team
+      parameters:
+        - name: isActive
+          in: query
+          description: Filter by active status
+          required: false
+          schema:
+            type: boolean
+        - name: position
+          in: query
+          description: Filter by position
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of team members retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TeamMember'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /team/{id}:
+    get:
+      summary: Get team member by ID
+      description: Retrieve a specific team member by their ID
+      operationId: getTeamMemberById
+      tags:
+        - Team
+      parameters:
+        - name: id
+          in: path
+          description: Team member ID
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: Team member retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamMember'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # Contact endpoints
+  /contact/info:
+    get:
+      summary: Get contact information
+      description: Retrieve all contact information (address, phone, email)
+      operationId: getContactInfo
+      tags:
+        - Contact
+      responses:
+        '200':
+          description: Contact information retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ContactInfo'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /contact/social:
+    get:
+      summary: Get social media links
+      description: Retrieve all social media links
+      operationId: getSocialLinks
+      tags:
+        - Contact
+      responses:
+        '200':
+          description: Social links retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SocialLink'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /contact/submit:
+    post:
+      summary: Submit contact form
+      description: Submit a contact form message
+      operationId: submitContactForm
+      tags:
+        - Contact
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContactFormSubmission'
+      responses:
+        '200':
+          description: Contact form submitted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContactFormResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  # Reservation endpoints
+  /reservations/timeslots:
+    get:
+      summary: Get available time slots
+      description: Retrieve available time slots for a specific date
+      operationId: getTimeSlots
+      tags:
+        - Reservations
+      parameters:
+        - name: date
+          in: query
+          description: Date in YYYY-MM-DD format
+          required: true
+          schema:
+            type: string
+            format: date
+            example: "2024-01-15"
+      responses:
+        '200':
+          description: Time slots retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TimeSlot'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /reservations/working-hours:
+    get:
+      summary: Get working hours
+      description: Retrieve salon working hours for all days
+      operationId: getWorkingHours
+      tags:
+        - Reservations
+      responses:
+        '200':
+          description: Working hours retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/WorkingHours'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /reservations:
+    post:
+      summary: Submit reservation
+      description: Submit a new reservation request
+      operationId: submitReservation
+      tags:
+        - Reservations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservationSubmission'
+      responses:
+        '200':
+          description: Reservation submitted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservationResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          description: Time slot not available
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+  schemas:
+    # Core data models
+    Service:
+      type: object
+      required:
+        - id
+        - name
+        - description
+        - price
+        - duration
+        - icon
+        - features
+        - category
+        - isActive
+      properties:
+        id:
+          type: integer
+          description: Unique identifier for the service
+          example: 1
+        name:
+          type: string
+          description: Name of the service
+          example: "Classic Manicure"
+        description:
+          type: string
+          description: Detailed description of the service
+          example: "Traditional manicure with nail shaping, cuticle care, and polish application"
+        price:
+          type: number
+          format: float
+          description: Price of the service in USD
+          example: 35.00
+        duration:
+          type: string
+          description: Estimated duration of the service
+          example: "30 min"
+        icon:
+          type: string
+          description: Emoji or icon representing the service
+          example: "💅"
+        features:
+          type: array
+          items:
+            type: string
+          description: List of features included in the service
+          example: ["Nail Shaping", "Cuticle Care", "Polish Application", "Hand Massage"]
+        category:
+          type: string
+          enum: [manicure, pedicure, extensions, art]
+          description: Category of the service
+          example: "manicure"
+        isActive:
+          type: boolean
+          description: Whether the service is currently available
+          example: true
+
+    AddOn:
+      type: object
+      required:
+        - id
+        - name
+        - price
+        - description
+        - isActive
+      properties:
+        id:
+          type: integer
+          description: Unique identifier for the add-on
+          example: 1
+        name:
+          type: string
+          description: Name of the add-on
+          example: "Nail Repair"
+        price:
+          type: number
+          format: float
+          description: Price of the add-on in USD
+          example: 10.00
+        description:
+          type: string
+          description: Description of the add-on
+          example: "Fix broken or damaged nails"
+        isActive:
+          type: boolean
+          description: Whether the add-on is currently available
+          example: true
+
+    TeamMember:
+      type: object
+      required:
+        - id
+        - name
+        - position
+        - experience
+        - specialties
+        - image
+        - bio
+        - certifications
+        - isActive
+        - workingHours
+      properties:
+        id:
+          type: integer
+          description: Unique identifier for the team member
+          example: 1
+        name:
+          type: string
+          description: Full name of the team member
+          example: "Sarah Johnson"
+        position:
+          type: string
+          description: Job position/title
+          example: "Lead Nail Artist & Owner"
+        experience:
+          type: string
+          description: Years of experience
+          example: "8+ years"
+        specialties:
+          type: array
+          items:
+            type: string
+          description: List of specialties
+          example: ["Nail Art Design", "Acrylic Extensions", "Gel Applications"]
+        image:
+          type: string
+          format: uri
+          description: URL to profile image
+          example: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face"
+        bio:
+          type: string
+          description: Biographical information
+          example: "Sarah founded Cursor Nails with a vision to create a luxury nail salon that combines artistic excellence with exceptional customer service."
+        certifications:
+          type: array
+          items:
+            type: string
+          description: List of professional certifications
+          example: ["Licensed Nail Technician", "Advanced Nail Art Certification", "Gel Polish Specialist"]
+        isActive:
+          type: boolean
+          description: Whether the team member is currently active
+          example: true
+        workingHours:
+          type: array
+          items:
+            type: string
+          description: Days the team member works
+          example: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+
+    ContactInfo:
+      type: object
+      required:
+        - id
+        - type
+        - icon
+        - title
+        - details
+        - isActive
+      properties:
+        id:
+          type: integer
+          description: Unique identifier for the contact info
+          example: 1
+        type:
+          type: string
+          enum: [address, phone, email]
+          description: Type of contact information
+          example: "address"
+        icon:
+          type: string
+          description: Emoji or icon representing the contact type
+          example: "📍"
+        title:
+          type: string
+          description: Display title for the contact info
+          example: "Visit Us"
+        details:
+          type: array
+          items:
+            type: string
+          description: Array of contact details
+          example: ["123 Nail Art Street", "Beauty District", "New York, NY 10001"]
+        isActive:
+          type: boolean
+          description: Whether this contact info is currently active
+          example: true
+
+    SocialLink:
+      type: object
+      required:
+        - id
+        - name
+        - icon
+        - url
+        - color
+        - isActive
+      properties:
+        id:
+          type: integer
+          description: Unique identifier for the social link
+          example: 1
+        name:
+          type: string
+          description: Name of the social platform
+          example: "Instagram"
+        icon:
+          type: string
+          description: Emoji or icon representing the platform
+          example: "📷"
+        url:
+          type: string
+          format: uri
+          description: URL to the social media profile
+          example: "https://instagram.com/cursornails"
+        color:
+          type: string
+          description: Brand color for the platform
+          example: "#E4405F"
+        isActive:
+          type: boolean
+          description: Whether this social link is currently active
+          example: true
+
+    TimeSlot:
+      type: object
+      required:
+        - id
+        - time
+        - isAvailable
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the time slot
+          example: "slot-1"
+        time:
+          type: string
+          description: Time in 12-hour format
+          example: "9:00 AM"
+        isAvailable:
+          type: boolean
+          description: Whether the time slot is available for booking
+          example: true
+
+    WorkingHours:
+      type: object
+      required:
+        - day
+        - open
+        - close
+        - isOpen
+      properties:
+        day:
+          type: string
+          description: Day of the week
+          example: "Tuesday"
+        open:
+          type: string
+          description: Opening time or "Closed" if not open
+          example: "9:00 AM"
+        close:
+          type: string
+          description: Closing time or "Closed" if not open
+          example: "6:00 PM"
+        isOpen:
+          type: boolean
+          description: Whether the salon is open on this day
+          example: true
+
+    # Form submission models
+    ContactFormSubmission:
+      type: object
+      required:
+        - name
+        - email
+        - subject
+        - message
+      properties:
+        name:
+          type: string
+          description: Customer's full name
+          minLength: 2
+          maxLength: 100
+          example: "John Doe"
+        email:
+          type: string
+          format: email
+          description: Customer's email address
+          example: "john.doe@example.com"
+        subject:
+          type: string
+          description: Subject of the message
+          minLength: 5
+          maxLength: 200
+          example: "General Inquiry"
+        message:
+          type: string
+          description: Message content
+          minLength: 10
+          maxLength: 1000
+          example: "I would like to know more about your services."
+
+    ContactFormResponse:
+      type: object
+      required:
+        - success
+        - message
+      properties:
+        success:
+          type: boolean
+          description: Whether the form submission was successful
+          example: true
+        message:
+          type: string
+          description: Response message
+          example: "Message sent successfully!"
+
+    ReservationSubmission:
+      type: object
+      required:
+        - customerName
+        - customerEmail
+        - customerPhone
+        - serviceId
+        - artistId
+        - date
+        - timeSlot
+      properties:
+        customerName:
+          type: string
+          description: Customer's full name
+          minLength: 2
+          maxLength: 100
+          example: "Jane Smith"
+        customerEmail:
+          type: string
+          format: email
+          description: Customer's email address
+          example: "jane.smith@example.com"
+        customerPhone:
+          type: string
+          description: Customer's phone number
+          pattern: '^\+?[1-9]\d{1,14}$'
+          example: "+15551234567"
+        serviceId:
+          type: integer
+          description: ID of the selected service
+          example: 1
+        artistId:
+          type: integer
+          description: ID of the selected team member/artist
+          example: 2
+        date:
+          type: string
+          format: date
+          description: Preferred date for the appointment
+          example: "2024-01-15"
+        timeSlot:
+          type: string
+          description: Preferred time slot
+          example: "10:00 AM"
+        notes:
+          type: string
+          description: Additional notes or special requests
+          maxLength: 500
+          example: "Please use non-toxic polish if possible"
+        addOnIds:
+          type: array
+          items:
+            type: integer
+          description: Array of add-on service IDs
+          example: [1, 3]
+
+    ReservationResponse:
+      type: object
+      required:
+        - success
+        - message
+      properties:
+        success:
+          type: boolean
+          description: Whether the reservation was successful
+          example: true
+        message:
+          type: string
+          description: Response message
+          example: "Reservation submitted successfully!"
+        reservationId:
+          type: string
+          description: Unique identifier for the reservation
+          example: "RES-1705276800000"
+
+    # Error response model
+    ErrorResponse:
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          description: Error type
+          example: "VALIDATION_ERROR"
+        message:
+          type: string
+          description: Error message
+          example: "Invalid email format"
+        details:
+          type: object
+          description: Additional error details
+          additionalProperties: true
+
+  responses:
+    BadRequest:
+      description: Bad request - validation error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    
+    InternalServerError:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: API key for authentication (optional for public endpoints)
+
+tags:
+  - name: Services
+    description: Nail services and add-ons management
+  - name: Team
+    description: Team member information
+  - name: Contact
+    description: Contact information and form submissions
+  - name: Reservations
+    description: Appointment booking and time slot management
+
+externalDocs:
+  description: Find more info about Cursor Nails
+  url: https://cursornails.com
