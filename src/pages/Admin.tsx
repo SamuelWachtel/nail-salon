@@ -28,6 +28,8 @@ import {
     useTheme,
     useMediaQuery
 } from '@mui/material';
+import {useLanguage} from '../contexts/LanguageContext';
+import LanguageSelector from '../components/LanguageSelector';
 import {
     Dashboard as DashboardIcon,
     Spa as SpaIcon,
@@ -72,6 +74,7 @@ const Admin: React.FC = () => {
 
     const theme = useTheme();
     const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+    const { t } = useLanguage();
 
     const sections: AdminSection[] = [
         {
@@ -418,9 +421,10 @@ const Admin: React.FC = () => {
                     >
                         {drawerOpen ? <ChevronLeftIcon/> : <MenuIcon/>}
                     </IconButton>
-                    <Typography variant="h6" noWrap component="div">
+                    <Typography variant="h6" noWrap component="div" sx={{flexGrow: 1}}>
                         Admin Panel - {sections.find(s => s.id === activeSection)?.title}
                     </Typography>
+                    <LanguageSelector />
                 </Toolbar>
             </AppBar>
 
