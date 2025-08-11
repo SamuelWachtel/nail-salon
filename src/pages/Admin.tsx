@@ -29,7 +29,7 @@ import {
     useMediaQuery
 } from '@mui/material';
 import {useLanguage} from '../contexts/LanguageContext';
-import LanguageSelector from '../components/LanguageSelector';
+import AdminStyledLanguageSelector from '../components/AdminStyledLanguageSelector';
 import {
     Dashboard as DashboardIcon,
     Spa as SpaIcon,
@@ -79,27 +79,27 @@ const Admin: React.FC = () => {
     const sections: AdminSection[] = [
         {
             id: 'overview',
-            title: 'Overview',
-            description: 'Dashboard overview',
+            title: t('admin.sections.overview'),
+            description: t('admin.sections.overview.description'),
             icon: <DashboardIcon/>,
             color: '#8E5B48'
         },
-        {id: 'services', title: 'Services', description: 'Manage services', icon: <SpaIcon/>, color: '#606C38'},
-        {id: 'addons', title: 'Add-ons', description: 'Manage add-ons', icon: <StarIcon/>, color: '#D9B26A'},
-        {id: 'team', title: 'Team', description: 'Manage team members', icon: <PeopleIcon/>, color: '#8E5B48'},
-        {id: 'contact', title: 'Contact', description: 'Contact information', icon: <PhoneIcon/>, color: '#424B54'},
-        {id: 'social', title: 'Social', description: 'Social media links', icon: <ShareIcon/>, color: '#B8A59E'},
-        {id: 'schedule', title: 'Schedule', description: 'Business hours', icon: <ScheduleIcon/>, color: '#606C38'},
-        {id: 'settings', title: 'Settings', description: 'System settings', icon: <SettingsIcon/>, color: '#424B54'}
+        {id: 'services', title: t('admin.sections.services'), description: t('admin.sections.services.description'), icon: <SpaIcon/>, color: '#606C38'},
+        {id: 'addons', title: t('admin.sections.addons'), description: t('admin.sections.addons.description'), icon: <StarIcon/>, color: '#D9B26A'},
+        {id: 'team', title: t('admin.sections.team'), description: t('admin.sections.team.description'), icon: <PeopleIcon/>, color: '#8E5B48'},
+        {id: 'contact', title: t('admin.sections.contact'), description: t('admin.sections.contact.description'), icon: <PhoneIcon/>, color: '#424B54'},
+        {id: 'social', title: t('admin.sections.social'), description: t('admin.sections.social.description'), icon: <ShareIcon/>, color: '#B8A59E'},
+        {id: 'schedule', title: t('admin.sections.schedule'), description: t('admin.sections.schedule.description'), icon: <ScheduleIcon/>, color: '#606C38'},
+        {id: 'settings', title: t('admin.sections.settings'), description: t('admin.sections.settings.description'), icon: <SettingsIcon/>, color: '#424B54'}
     ];
 
     const mockServices: Service[] = [
         {
             id: 1,
-            name: 'Classic Manicure',
-            description: 'Basic nail care and polish',
+            name: t('admin.services.classic.manicure.name'),
+            description: t('admin.services.classic.manicure.description'),
             price: 25,
-            duration: '30 min',
+            duration: `30 ${t('admin.minutes')}`,
             icon: '💅',
             features: ['Nail Shaping', 'Polish Application'],
             category: 'manicure',
@@ -107,10 +107,10 @@ const Admin: React.FC = () => {
         },
         {
             id: 2,
-            name: 'Gel Manicure',
-            description: 'Long-lasting gel polish',
+            name: t('admin.services.gel.manicure.name'),
+            description: t('admin.services.gel.manicure.description'),
             price: 35,
-            duration: '45 min',
+            duration: `45 ${t('admin.minutes')}`,
             icon: '✨',
             features: ['Nail Shaping', 'Gel Polish'],
             category: 'manicure',
@@ -118,10 +118,10 @@ const Admin: React.FC = () => {
         },
         {
             id: 3,
-            name: 'Luxury Pedicure',
-            description: 'Full foot care and polish',
+            name: t('admin.services.luxury.pedicure.name'),
+            description: t('admin.services.luxury.pedicure.description'),
             price: 45,
-            duration: '60 min',
+            duration: `60 ${t('admin.minutes')}`,
             icon: '🦶',
             features: ['Foot Soak', 'Polish Application'],
             category: 'pedicure',
@@ -130,9 +130,9 @@ const Admin: React.FC = () => {
     ];
 
     const mockAddOns: AddOn[] = [
-        {id: 1, name: 'Nail Art', description: 'Custom nail designs', price: 15, isActive: true},
-        {id: 2, name: 'Gel Extension', description: 'Nail length extension', price: 25, isActive: true},
-        {id: 3, name: 'Paraffin Treatment', description: 'Moisturizing paraffin dip', price: 20, isActive: true}
+        {id: 1, name: t('admin.addons.nail.art.name'), description: t('admin.addons.nail.art.description'), price: 15, isActive: true},
+        {id: 2, name: t('admin.addons.gel.extension.name'), description: t('admin.addons.gel.extension.description'), price: 25, isActive: true},
+        {id: 3, name: t('admin.addons.paraffin.name'), description: t('admin.addons.paraffin.description'), price: 20, isActive: true}
     ];
 
     useEffect(() => {
@@ -157,13 +157,12 @@ const Admin: React.FC = () => {
 
     const OverviewSection = () => (
         <Box>
-            <Typography variant="h4" gutterBottom sx={{color: '#8E5B48'}}>Dashboard Overview</Typography>
+            <Typography variant="h4" gutterBottom sx={{color: '#8E5B48'}}>{t('admin.overview.title')}</Typography>
             <Grid container spacing={3}>
                 <Grid size={{xs: 12, md: 6, lg: 3}}>
                     <Card sx={{backgroundColor: '#FFFFFF', boxShadow: '0 5px 20px rgba(0, 0, 0, 0.05)'}}>
                         <CardContent>
-                            <Typography color="textSecondary" gutterBottom sx={{color: '#424B54'}}>Total
-                                Services</Typography>
+                            <Typography color="textSecondary" gutterBottom sx={{color: '#424B54'}}>{t('admin.overview.totalServices')}</Typography>
                             <Typography variant="h4" sx={{color: '#8E5B48'}}>{mockServices.length}</Typography>
                         </CardContent>
                     </Card>
@@ -171,8 +170,7 @@ const Admin: React.FC = () => {
                 <Grid size={{xs: 12, md: 6, lg: 3}}>
                     <Card sx={{backgroundColor: '#FFFFFF', boxShadow: '0 5px 20px rgba(0, 0, 0, 0.05)'}}>
                         <CardContent>
-                            <Typography color="textSecondary" gutterBottom sx={{color: '#424B54'}}>Total
-                                Add-ons</Typography>
+                            <Typography color="textSecondary" gutterBottom sx={{color: '#424B54'}}>{t('admin.overview.totalAddons')}</Typography>
                             <Typography variant="h4" sx={{color: '#8E5B48'}}>{mockAddOns.length}</Typography>
                         </CardContent>
                     </Card>
@@ -180,8 +178,7 @@ const Admin: React.FC = () => {
                 <Grid size={{xs: 12, md: 6, lg: 3}}>
                     <Card sx={{backgroundColor: '#FFFFFF', boxShadow: '0 5px 20px rgba(0, 0, 0, 0.05)'}}>
                         <CardContent>
-                            <Typography color="textSecondary" gutterBottom sx={{color: '#424B54'}}>Team
-                                Members</Typography>
+                            <Typography color="textSecondary" gutterBottom sx={{color: '#424B54'}}>{t('admin.overview.teamMembers')}</Typography>
                             <Typography variant="h4" sx={{color: '#8E5B48'}}>5</Typography>
                         </CardContent>
                     </Card>
@@ -189,8 +186,7 @@ const Admin: React.FC = () => {
                 <Grid size={{xs: 12, md: 6, lg: 3}}>
                     <Card sx={{backgroundColor: '#FFFFFF', boxShadow: '0 5px 20px rgba(0, 0, 0, 0.05)'}}>
                         <CardContent>
-                            <Typography color="textSecondary" gutterBottom sx={{color: '#424B54'}}>Today's
-                                Appointments</Typography>
+                            <Typography color="textSecondary" gutterBottom sx={{color: '#424B54'}}>{t('admin.overview.todayAppointments')}</Typography>
                             <Typography variant="h4" sx={{color: '#8E5B48'}}>12</Typography>
                         </CardContent>
                     </Card>
@@ -202,7 +198,7 @@ const Admin: React.FC = () => {
     const ServicesSection = () => (
         <Box>
             <Box sx={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3}}>
-                <Typography variant="h4" sx={{color: '#8E5B48'}}>Services Management</Typography>
+                <Typography variant="h4" sx={{color: '#8E5B48'}}>{t('admin.services.title')}</Typography>
                 <Button
                     variant="contained"
                     startIcon={<AddIcon/>}
@@ -214,7 +210,7 @@ const Admin: React.FC = () => {
                         },
                     }}
                 >
-                    Add Service
+                    {t('admin.services.addService')}
                 </Button>
             </Box>
 
@@ -246,14 +242,14 @@ const Admin: React.FC = () => {
                                     onClick={() => setEditingService(service)}
                                     sx={{color: '#8E5B48'}}
                                 >
-                                    Edit
+                                    {t('common.edit')}
                                 </Button>
                                 <Button
                                     size="small"
                                     startIcon={<DeleteIcon/>}
                                     sx={{color: '#D9B26A'}}
                                 >
-                                    Delete
+                                    {t('common.delete')}
                                 </Button>
                             </CardActions>
                         </Card>
@@ -266,7 +262,7 @@ const Admin: React.FC = () => {
     const AddOnsSection = () => (
         <Box>
             <Box sx={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3}}>
-                <Typography variant="h4" sx={{color: '#8E5B48'}}>Add-ons Management</Typography>
+                <Typography variant="h4" sx={{color: '#8E5B48'}}>{t('admin.addons.title')}</Typography>
                 <Button
                     variant="contained"
                     startIcon={<AddIcon/>}
@@ -278,7 +274,7 @@ const Admin: React.FC = () => {
                         },
                     }}
                 >
-                    Add Add-on
+                    {t('admin.addons.addAddon')}
                 </Button>
             </Box>
 
@@ -307,14 +303,14 @@ const Admin: React.FC = () => {
                                     onClick={() => setEditingAddOn(addon)}
                                     sx={{color: '#8E5B48'}}
                                 >
-                                    Edit
+                                    {t('common.edit')}
                                 </Button>
                                 <Button
                                     size="small"
                                     startIcon={<DeleteIcon/>}
                                     sx={{color: '#D9B26A'}}
                                 >
-                                    Delete
+                                    {t('common.delete')}
                                 </Button>
                             </CardActions>
                         </Card>
@@ -326,50 +322,45 @@ const Admin: React.FC = () => {
 
     const TeamSection = () => (
         <Box>
-            <Typography variant="h4" gutterBottom sx={{color: '#8E5B48'}}>Team Management</Typography>
+            <Typography variant="h4" gutterBottom sx={{color: '#8E5B48'}}>{t('admin.team.title')}</Typography>
             <Typography variant="body1" sx={{color: '#424B54'}}>
-                Manage your team members, their roles, and schedules. This section will include team member profiles,
-                role assignments, and availability management.
+                {t('admin.team.description')}
             </Typography>
         </Box>
     );
 
     const ContactSection = () => (
         <Box>
-            <Typography variant="h4" gutterBottom sx={{color: '#8E5B48'}}>Contact Information</Typography>
+            <Typography variant="h4" gutterBottom sx={{color: '#8E5B48'}}>{t('admin.contact.title')}</Typography>
             <Typography variant="body1" sx={{color: '#424B54'}}>
-                Manage your business contact information, address, phone numbers, and email addresses.
-                This information will be displayed on your public website.
+                {t('admin.contact.description')}
             </Typography>
         </Box>
     );
 
     const SocialSection = () => (
         <Box>
-            <Typography variant="h4" gutterBottom sx={{color: '#8E5B48'}}>Social Media Links</Typography>
+            <Typography variant="h4" gutterBottom sx={{color: '#8E5B48'}}>{t('admin.social.title')}</Typography>
             <Typography variant="body1" sx={{color: '#424B54'}}>
-                Manage your social media profiles and links. Connect your Instagram, Facebook, TikTok, and other
-                social platforms to showcase your work and engage with clients.
+                {t('admin.social.description')}
             </Typography>
         </Box>
     );
 
     const ScheduleSection = () => (
         <Box>
-            <Typography variant="h4" gutterBottom sx={{color: '#8E5B48'}}>Business Hours</Typography>
+            <Typography variant="h4" gutterBottom sx={{color: '#8E5B48'}}>{t('admin.schedule.title')}</Typography>
             <Typography variant="body1" sx={{color: '#424B54'}}>
-                Set your business hours, special holiday schedules, and appointment availability.
-                This information helps clients know when they can book appointments.
+                {t('admin.schedule.description')}
             </Typography>
         </Box>
     );
 
     const SettingsSection = () => (
         <Box>
-            <Typography variant="h4" gutterBottom sx={{color: '#8E5B48'}}>System Settings</Typography>
+            <Typography variant="h4" gutterBottom sx={{color: '#8E5B48'}}>{t('admin.settings.title')}</Typography>
             <Typography variant="body1" sx={{color: '#424B54'}}>
-                Configure system preferences, notification settings, security options, and other administrative
-                settings for your salon management system.
+                {t('admin.settings.description')}
             </Typography>
         </Box>
     );
@@ -422,9 +413,9 @@ const Admin: React.FC = () => {
                         {drawerOpen ? <ChevronLeftIcon/> : <MenuIcon/>}
                     </IconButton>
                     <Typography variant="h6" noWrap component="div" sx={{flexGrow: 1}}>
-                        Admin Panel - {sections.find(s => s.id === activeSection)?.title}
+                        {t('admin.panel.title')} - {sections.find(s => s.id === activeSection)?.title}
                     </Typography>
-                    <LanguageSelector />
+                    <AdminStyledLanguageSelector />
                 </Toolbar>
             </AppBar>
 
@@ -503,7 +494,7 @@ const Admin: React.FC = () => {
                                 <ListItemIcon sx={{color: '#8E5B48'}}>
                                     <LogoutIcon/>
                                 </ListItemIcon>
-                                <ListItemText primary="Logout" sx={{color: '#8E5B48'}}/>
+                                <ListItemText primary={t('admin.logout')} sx={{color: '#8E5B48'}}/>
                             </ListItemButton>
                         </ListItem>
                     </List>
@@ -531,12 +522,13 @@ const Admin: React.FC = () => {
             {/* Add/Edit Service Dialog */}
             <Dialog open={showAddForm} onClose={() => setShowAddForm(false)} maxWidth="sm" fullWidth>
                 <DialogTitle sx={{color: '#8E5B48'}}>
-                    {editingService ? 'Edit Service' : 'Add New Service'}
+                    {editingService ? t('admin.addEditService.title.edit') : t('admin.addEditService.title.add')}
                 </DialogTitle>
                 <DialogContent>
                     <TextField
                         fullWidth
-                        label="Service Name"
+                        label={t('admin.addEditService.name.label')}
+                        placeholder={t('admin.addEditService.name.placeholder')}
                         margin="normal"
                         value={formData.name}
                         onChange={(e) => setFormData({...formData, name: e.target.value})}
@@ -559,7 +551,8 @@ const Admin: React.FC = () => {
                     />
                     <TextField
                         fullWidth
-                        label="Description"
+                        label={t('admin.addEditService.description.label')}
+                        placeholder={t('admin.addEditService.description.placeholder')}
                         margin="normal"
                         multiline
                         rows={3}
@@ -584,7 +577,8 @@ const Admin: React.FC = () => {
                     />
                     <TextField
                         fullWidth
-                        label="Price"
+                        label={t('admin.addEditService.price.label')}
+                        placeholder={t('admin.addEditService.price.placeholder')}
                         margin="normal"
                         type="number"
                         value={formData.price}
@@ -608,7 +602,8 @@ const Admin: React.FC = () => {
                     />
                     <TextField
                         fullWidth
-                        label="Duration (minutes)"
+                        label={t('admin.addEditService.duration.label')}
+                        placeholder={t('admin.addEditService.duration.placeholder')}
                         margin="normal"
                         type="number"
                         value={formData.duration}
@@ -627,7 +622,7 @@ const Admin: React.FC = () => {
                             },
                             '& .MuiInputLabel-root': {
                                 color: '#424B54',
-                            },
+                                },
                         }}
                     />
                 </DialogContent>
@@ -636,7 +631,7 @@ const Admin: React.FC = () => {
                         onClick={() => setShowAddForm(false)}
                         sx={{color: '#424B54'}}
                     >
-                        Cancel
+                        {t('admin.addEditService.cancel')}
                     </Button>
                     <Button
                         variant="contained"
@@ -651,7 +646,7 @@ const Admin: React.FC = () => {
                             },
                         }}
                     >
-                        Save
+                        {t('admin.addEditService.save')}
                     </Button>
                 </DialogActions>
             </Dialog>

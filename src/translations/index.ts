@@ -957,6 +957,393 @@ export const translations: Translations = {
     uk: 'Забронювати Термін'
   },
 
+  // Admin Page
+  'admin.overview.title': {
+    en: 'Dashboard Overview',
+    cs: 'Přehled Dashboardu',
+    uk: 'Огляд Панелі Керування'
+  },
+  'admin.sections.overview': {
+    en: 'Overview',
+    cs: 'Přehled',
+    uk: 'Огляд'
+  },
+  'admin.sections.services': {
+    en: 'Services',
+    cs: 'Služby',
+    uk: 'Послуги'
+  },
+  'admin.sections.addons': {
+    en: 'Add-ons',
+    cs: 'Doplňky',
+    uk: 'Додатки'
+  },
+  'admin.sections.team': {
+    en: 'Team',
+    cs: 'Tým',
+    uk: 'Команда'
+  },
+  'admin.sections.contact': {
+    en: 'Contact',
+    cs: 'Kontakt',
+    uk: 'Контакти'
+  },
+  'admin.sections.social': {
+    en: 'Social',
+    cs: 'Sociální',
+    uk: 'Соціальні'
+  },
+  'admin.sections.schedule': {
+    en: 'Schedule',
+    cs: 'Rozvrh',
+    uk: 'Розклад'
+  },
+  'admin.sections.settings': {
+    en: 'Settings',
+    cs: 'Nastavení',
+    uk: 'Налаштування'
+  },
+  'admin.sections.overview.description': {
+    en: 'Dashboard overview',
+    cs: 'Přehled dashboardu',
+    uk: 'Огляд панелі керування'
+  },
+  'admin.sections.services.description': {
+    en: 'Manage services',
+    cs: 'Spravovat služby',
+    uk: 'Керувати послугами'
+  },
+  'admin.sections.addons.description': {
+    en: 'Manage add-ons',
+    cs: 'Spravovat doplňky',
+    uk: 'Керувати додатками'
+  },
+  'admin.sections.team.description': {
+    en: 'Manage team members',
+    cs: 'Spravovat členy týmu',
+    uk: 'Керувати членами команди'
+  },
+  'admin.sections.contact.description': {
+    en: 'Contact information',
+    cs: 'Kontaktní informace',
+    uk: 'Контактна інформація'
+  },
+  'admin.sections.social.description': {
+    en: 'Social media links',
+    cs: 'Odkazy na sociální sítě',
+    uk: 'Посилання на соціальні мережі'
+  },
+  'admin.sections.schedule.description': {
+    en: 'Business hours',
+    cs: 'Otevírací hodiny',
+    uk: 'Робочі години'
+  },
+  'admin.sections.settings.description': {
+    en: 'System settings',
+    cs: 'Systémová nastavení',
+    uk: 'Системні налаштування'
+  },
+  'admin.overview.totalServices': {
+    en: 'Total Services',
+    cs: 'Celkem Služeb',
+    uk: 'Всього Послуг'
+  },
+  'admin.overview.totalAddons': {
+    en: 'Total Add-ons',
+    cs: 'Celkem Doplňků',
+    uk: 'Всього Додатків'
+  },
+  'admin.overview.teamMembers': {
+    en: 'Team Members',
+    cs: 'Členové Týmu',
+    uk: 'Члени Команди'
+  },
+  'admin.overview.todayAppointments': {
+    en: 'Today\'s Appointments',
+    cs: 'Dnešní Termíny',
+    uk: 'Сьогоднішні Терміни'
+  },
+  'admin.services.title': {
+    en: 'Services Management',
+    cs: 'Správa Služeb',
+    uk: 'Управління Послугами'
+  },
+  'admin.services.addService': {
+    en: 'Add Service',
+    cs: 'Přidat Službu',
+    uk: 'Додати Послугу'
+  },
+  'admin.addons.title': {
+    en: 'Add-ons Management',
+    cs: 'Správa Doplňků',
+    uk: 'Управління Додатками'
+  },
+  'admin.addons.addAddon': {
+    en: 'Add Add-on',
+    cs: 'Přidat Doplněk',
+    uk: 'Додати Додаток'
+  },
+  'admin.team.title': {
+    en: 'Team Management',
+    cs: 'Správa Týmu',
+    uk: 'Управління Командою'
+  },
+  'admin.team.description': {
+    en: 'Manage your team members, their roles, and schedules. This section will include team member profiles, role assignments, and availability management.',
+    cs: 'Spravujte členy týmu, jejich role a rozvrhy. Tato sekce bude zahrnovat profily členů týmu, přiřazení rolí a správu dostupnosti.',
+    uk: 'Керуйте членами команди, їх ролями та розкладами. Ця секція буде включати профілі членів команди, призначення ролей та управління доступністю.'
+  },
+  'admin.contact.title': {
+    en: 'Contact Information',
+    cs: 'Kontaktní Informace',
+    uk: 'Контактна Інформація'
+  },
+  'admin.contact.description': {
+    en: 'Manage your business contact information, address, phone numbers, and email addresses. This information will be displayed on your public website.',
+    cs: 'Spravujte kontaktní informace vašeho podniku, adresu, telefonní čísla a emailové adresy. Tyto informace budou zobrazeny na vašem veřejném webu.',
+    uk: 'Керуйте контактною інформацією вашого бізнесу, адресою, номерами телефонів та email адресами. Ця інформація буде відображатися на вашому публічному веб-сайті.'
+  },
+  'admin.social.title': {
+    en: 'Social Media Links',
+    cs: 'Odkazy na Sociální Sítě',
+    uk: 'Посилання на Соціальні Мережі'
+  },
+  'admin.social.description': {
+    en: 'Manage your social media profiles and links. Connect your Instagram, Facebook, TikTok, and other social platforms to showcase your work and engage with clients.',
+    cs: 'Spravujte své profily na sociálních sítích a odkazy. Propojte svůj Instagram, Facebook, TikTok a další sociální platformy, abyste předvedli svou práci a zapojili klienty.',
+    uk: 'Керуйте своїми профілями в соціальних мережах та посиланнями. Підключіть свій Instagram, Facebook, TikTok та інші соціальні платформи, щоб показати свою роботу та взаємодіяти з клієнтами.'
+  },
+  'admin.schedule.title': {
+    en: 'Business Hours',
+    cs: 'Otevírací Hodiny',
+    uk: 'Робочі Години'
+  },
+  'admin.schedule.description': {
+    en: 'Set your business hours, special holiday schedules, and appointment availability. This information helps clients know when they can book appointments.',
+    cs: 'Nastavte své otevírací hodiny, speciální sváteční rozvrhy a dostupnost termínů. Tyto informace pomáhají klientům vědět, kdy si mohou rezervovat termíny.',
+    uk: 'Встановіть свої робочі години, спеціальні святкові розклади та доступність термінів. Ця інформація допомагає клієнтам знати, коли вони можуть забронювати терміни.'
+  },
+  'admin.settings.title': {
+    en: 'System Settings',
+    cs: 'Systémová Nastavení',
+    uk: 'Системні Налаштування'
+  },
+  'admin.settings.description': {
+    en: 'Configure system preferences, notification settings, security options, and other administrative settings for your salon management system.',
+    cs: 'Nakonfigurujte systémové preference, nastavení notifikací, bezpečnostní možnosti a další administrativní nastavení pro váš systém správy salonu.',
+    uk: 'Налаштуйте системні уподобання, налаштування сповіщень, параметри безпеки та інші адміністративні налаштування для вашої системи управління салоном.'
+  },
+  'admin.logout': {
+    en: 'Logout',
+    cs: 'Odhlásit',
+    uk: 'Вийти'
+  },
+  'admin.addEditService.title.add': {
+    en: 'Add New Service',
+    cs: 'Přidat Novou Službu',
+    uk: 'Додати Нову Послугу'
+  },
+  'admin.addEditService.title.edit': {
+    en: 'Edit Service',
+    cs: 'Upravit Službu',
+    uk: 'Редагувати Послугу'
+  },
+  'admin.addEditService.name.label': {
+    en: 'Service Name',
+    cs: 'Název Služby',
+    uk: 'Назва Послуги'
+  },
+  'admin.addEditService.name.placeholder': {
+    en: 'Enter service name',
+    cs: 'Zadejte název služby',
+    uk: 'Введіть назву послуги'
+  },
+  'admin.addEditService.description.label': {
+    en: 'Description',
+    cs: 'Popis',
+    uk: 'Опис'
+  },
+  'admin.addEditService.description.placeholder': {
+    en: 'Enter service description',
+    cs: 'Zadejte popis služby',
+    uk: 'Введіть опис послуги'
+  },
+  'admin.addEditService.price.label': {
+    en: 'Price',
+    cs: 'Cena',
+    uk: 'Ціна'
+  },
+  'admin.addEditService.price.placeholder': {
+    en: 'Enter price in dollars',
+    cs: 'Zadejte cenu v dolarech',
+    uk: 'Введіть ціну в доларах'
+  },
+  'admin.addEditService.duration.label': {
+    en: 'Duration (minutes)',
+    cs: 'Doba Trvání (minuty)',
+    uk: 'Тривалість (хвилини)'
+  },
+  'admin.addEditService.duration.placeholder': {
+    en: 'Enter duration in minutes',
+    cs: 'Zadejte dobu trvání v minutách',
+    uk: 'Введіть тривалість у хвилинах'
+  },
+  'admin.language.active': {
+    en: 'Active',
+    cs: 'Aktivní',
+    uk: 'Активна'
+  },
+  'admin.language.loading': {
+    en: 'Loading...',
+    cs: 'Načítání...',
+    uk: 'Завантаження...'
+  },
+  'admin.language.error': {
+    en: 'Error',
+    cs: 'Chyba',
+    uk: 'Помилка'
+  },
+  'admin.language.selector.aria.current': {
+    en: 'Current language: {language}. Click to change language.',
+    cs: 'Aktuální jazyk: {language}. Klikněte pro změnu jazyka.',
+    uk: 'Поточний мову: {language}. Натисніть для зміни мови.'
+  },
+  'admin.language.selector.aria.select': {
+    en: 'Select {language}',
+    cs: 'Vybrat {language}',
+    uk: 'Вибрати {language}'
+  },
+  'admin.addEditService.cancel': {
+    en: 'Cancel',
+    cs: 'Zrušit',
+    uk: 'Скасувати'
+  },
+  'admin.addEditService.save': {
+    en: 'Save',
+    cs: 'Uložit',
+    uk: 'Зберегти'
+  },
+  'admin.services.classic.manicure.name': {
+    en: 'Classic Manicure',
+    cs: 'Klasická Manikúra',
+    uk: 'Класична Манікюр'
+  },
+  'admin.services.classic.manicure.description': {
+    en: 'Basic nail care and polish',
+    cs: 'Základní péče o nehty a lak',
+    uk: 'Базовий догляд за нігтями та лак'
+  },
+  'admin.services.gel.manicure.name': {
+    en: 'Gel Manicure',
+    cs: 'Gelová Manikúra',
+    uk: 'Гельова Манікюр'
+  },
+  'admin.services.gel.manicure.description': {
+    en: 'Long-lasting gel polish',
+    cs: 'Dlouhotrvající gelový lak',
+    uk: 'Довготривалий гельовий лак'
+  },
+  'admin.services.luxury.pedicure.name': {
+    en: 'Luxury Pedicure',
+    cs: 'Luxusní Pedikúra',
+    uk: 'Розкішний Педикюр'
+  },
+  'admin.services.luxury.pedicure.description': {
+    en: 'Full foot care and polish',
+    cs: 'Kompletní péče o nohy a lak',
+    uk: 'Повний догляд за ногами та лак'
+  },
+  'admin.addons.nail.art.name': {
+    en: 'Nail Art',
+    cs: 'Nail Art',
+    uk: 'Nail Art'
+  },
+  'admin.addons.nail.art.description': {
+    en: 'Custom nail designs',
+    cs: 'Vlastní designy nehtů',
+    uk: 'Індивідуальні дизайни нігтів'
+  },
+  'admin.addons.gel.extension.name': {
+    en: 'Gel Extension',
+    cs: 'Gelové Prodloužení',
+    uk: 'Гельове Подовження'
+  },
+  'admin.addons.gel.extension.description': {
+    en: 'Nail length extension',
+    cs: 'Prodloužení délky nehtů',
+    uk: 'Подовження довжини нігтів'
+  },
+  'admin.addons.paraffin.name': {
+    en: 'Paraffin Treatment',
+    cs: 'Parafínová Terapie',
+    uk: 'Парафінова Терапія'
+  },
+  'admin.addons.paraffin.description': {
+    en: 'Moisturizing paraffin dip',
+    cs: 'Hydratační parafínová lázeň',
+    uk: 'Зволожуюча парафінова ванна'
+  },
+  'admin.panel.title': {
+    en: 'Admin Panel',
+    cs: 'Admin Panel',
+    uk: 'Admin Panel'
+  },
+  'admin.panel.overview': {
+    en: 'Dashboard Overview',
+    cs: 'Přehled Dashboardu',
+    uk: 'Огляд Панелі Керування'
+  },
+  'admin.panel.services': {
+    en: 'Services Management',
+    cs: 'Správa Služeb',
+    uk: 'Управління Послугами'
+  },
+  'admin.panel.addons': {
+    en: 'Add-ons Management',
+    cs: 'Správa Doplňků',
+    uk: 'Управління Додатками'
+  },
+  'admin.panel.team': {
+    en: 'Team Management',
+    cs: 'Správa Týmu',
+    uk: 'Управління Командою'
+  },
+  'admin.panel.contact': {
+    en: 'Contact Information',
+    cs: 'Kontaktní Informace',
+    uk: 'Контактна Інформація'
+  },
+  'admin.panel.social': {
+    en: 'Social Media Links',
+    cs: 'Odkazy na Sociální Sítě',
+    uk: 'Посилання на Соціальні Мережі'
+  },
+  'admin.panel.schedule': {
+    en: 'Business Hours',
+    cs: 'Otevírací Hodiny',
+    uk: 'Робочі Години'
+  },
+  'admin.panel.settings': {
+    en: 'System Settings',
+    cs: 'Systémová Nastavení',
+    uk: 'Системні Налаштування'
+  },
+  'admin.duration': {
+    en: 'Duration',
+    cs: 'Doba Trvání',
+    uk: 'Тривалість'
+  },
+  'admin.price': {
+    en: 'Price',
+    cs: 'Cena',
+    uk: 'Ціна'
+  },
+  'admin.minutes': {
+    en: 'min',
+    cs: 'min',
+    uk: 'хв'
+  },
+
   // Common
   'common.loading': {
     en: 'Loading...',
