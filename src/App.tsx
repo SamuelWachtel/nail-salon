@@ -23,25 +23,13 @@ function ScrollToTop() {
   return null;
 }
 
-// Component to conditionally render navigation
-function ConditionalNavigation() {
-  const { pathname } = useLocation();
-  
-  // Don't show navigation on admin page
-  if (pathname === '/admin') {
-    return null;
-  }
-  
-  return <Navigation />;
-}
-
 function App() {
   return (
     <LanguageProvider>
       <Router>
         <div className="App">
           <ScrollToTop />
-          <ConditionalNavigation />
+          <Navigation />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/services" element={<Services />} />
